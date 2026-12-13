@@ -4,334 +4,313 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rugby, Ruined By Design</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Layout concept: single dark navy page, cover-matching gold accent, scroll sections mirroring the book's own front matter (title/tagline, epigraphs, the argument, contents teaser, author, call for evidence, contact) */
 :root{
-  --bg:#F7F5F0; --surface:#FFFFFF; --ink:#14181F; --muted:#5B6472;
-  --navy:#0C1621; --gold:#C9A24A; --cream:#ECE7DA; --rule:#D8D3C7;
-  --font-display:'Space Grotesk',sans-serif; --font-body:'Inter',sans-serif;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0C1621; --surface:#121D2B; --ink:#ECE7DA; --muted:#9BA7B5; --rule:#2A3747;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0C1621; --surface:#121D2B; --ink:#ECE7DA; --muted:#9BA7B5; --rule:#2A3747;
-  color-scheme: dark;
+  --bg:#0C1621;
+  --ink:#ECE7DA;
+  --muted:#7F97A4;
+  --dim:#B9C6CE;
+  --gold:#C9A24A;
+  --line:#253847;
+  --line-hard:#8FA7B4;
 }
 *{box-sizing:border-box}
+html{background:var(--bg)}
 body{
-  margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-body);
-  padding-left:max(16px, env(safe-area-inset-left,0px));
-  padding-right:max(16px, env(safe-area-inset-right,0px));
+  margin:0;
+  overflow-x:clip;
+  background:
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% 88px,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 88px 100%,
+    var(--bg);
+  color:var(--ink);
+  font-family:Arial, Helvetica, sans-serif;
+  font-size:17px;
+  line-height:1.45;
 }
-.wrap{max-width:720px; margin:0 auto; padding-block:0}
-section{padding-block:56px}
-section + section{border-top:1px solid var(--rule)}
-h1,h2,h3{font-family:var(--font-display); text-wrap:balance; margin:0}
-p{line-height:1.6; margin:0 0 16px; max-width:62ch}
-.eyebrow{
-  font-family:var(--font-body); font-weight:600; font-size:13px; letter-spacing:.12em;
-  text-transform:uppercase; color:var(--gold); margin:0 0 10px;
+a{color:inherit}
+.sheet{max-width:1120px; margin:0 auto; padding:0 28px}
+.fig{
+  font-family:ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size:12px; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--muted); margin:0 0 14px;
 }
-/* HERO — full-screen hit on arrival */
-.hero{
-  background:#070d14; color:var(--cream);
+h1,h2,h3{font-weight:900; letter-spacing:-.03em; margin:0; text-wrap:balance}
+p{margin:0 0 14px}
+
+/* opening */
+.plate{
   min-height:100vh; min-height:100dvh;
-  display:flex; align-items:center;
-  margin-left:calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
-  margin-right:calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
-  position:relative; overflow:hidden;
-  border-top:none;
+  display:flex; flex-direction:column; justify-content:center;
+  position:relative;
+  padding:28px 0 48px;
 }
-.hero::before{
-  content:""; position:absolute; inset:-20% -10% auto;
-  height:140%;
-  background:radial-gradient(circle at 30% 40%, rgba(201,162,74,.42), transparent 42%);
-  animation:flash .7s ease-out both;
-  pointer-events:none;
+.marks{position:absolute; inset:14px; pointer-events:none}
+.marks span{position:absolute; width:18px; height:18px; border:0 solid var(--ink)}
+.marks span:nth-child(1){top:0;left:0;border-top-width:2px;border-left-width:2px}
+.marks span:nth-child(2){top:0;right:0;border-top-width:2px;border-right-width:2px}
+.marks span:nth-child(3){bottom:0;left:0;border-bottom-width:2px;border-left-width:2px}
+.marks span:nth-child(4){bottom:0;right:0;border-bottom-width:2px;border-right-width:2px}
+.block{
+  display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  font-family:ui-monospace, Menlo, Consolas, monospace;
+  font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted);
+  border-bottom:1px solid var(--line-hard); padding-bottom:10px; margin-bottom:28px;
 }
-.strike{
-  position:absolute; left:0; right:0; top:48%; height:4px; background:var(--gold);
-  transform-origin:left center; animation:strike .55s cubic-bezier(.7,0,.15,1) both;
-  pointer-events:none; z-index:3;
+.opener{display:grid; grid-template-columns:1.35fr .65fr; gap:36px; align-items:end}
+h1{
+  font-size:clamp(84px, 15vw, 188px);
+  line-height:.76; color:#fff; letter-spacing:-.055em;
 }
-.hero .wrap{
-  max-width:1180px; width:100%;
-  display:grid; grid-template-columns:1.25fr .75fr; gap:48px; align-items:center;
-  padding:72px 40px 56px; position:relative; z-index:2;
+.gold{
+  display:block; width:fit-content; margin-top:10px;
+  background:var(--gold); color:var(--bg);
+  font-size:clamp(22px, 3.5vw, 40px); font-weight:900;
+  letter-spacing:.06em; line-height:1; padding:11px 14px 10px;
 }
-@media (max-width:860px){
-  .hero .wrap{grid-template-columns:1fr; padding:88px 22px 48px; gap:28px}
+.taken{
+  margin-top:22px;
+  font-size:clamp(30px, 4.4vw, 56px);
+  font-weight:900; line-height:.92; letter-spacing:-.035em;
+  text-transform:uppercase; color:#fff; max-width:14ch;
 }
-.hero-text{display:flex; flex-direction:column; gap:18px; min-width:0}
-.hero-cover{display:flex; justify-content:center; align-items:center}
-.hero-cover img{
-  width:min(100%, 420px); border-radius:2px; display:block;
-  box-shadow:0 40px 80px -20px rgba(0,0,0,.75), 0 0 0 1px rgba(201,162,74,.25);
-  animation:slam .6s .05s cubic-bezier(.15,.85,.2,1) both;
+.deck{margin-top:18px; max-width:38ch; color:var(--dim); font-size:18px}
+.actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:26px}
+.actions a{
+  text-decoration:none; font-weight:900; letter-spacing:.04em; text-transform:uppercase;
+  font-size:14px; padding:14px 16px; border:2px solid var(--gold);
 }
-.hero h1{
-  font-size:clamp(76px, 14vw, 168px); font-weight:900; letter-spacing:-.045em;
-  line-height:.78; color:#fff; margin:0;
-  animation:slam .45s cubic-bezier(.15,.85,.2,1) both;
+.actions a.go{background:var(--gold); color:var(--bg)}
+.actions a.no{color:var(--gold); background:transparent}
+.note{margin-top:12px; color:var(--muted); font-size:13px; letter-spacing:.04em}
+.plate-fig{margin:0}
+.plate-fig img{
+  width:100%; max-width:340px; display:block; margin-left:auto;
+  border:1px solid var(--line-hard);
 }
-.hero .goldbar{
-  display:block; background:var(--gold); color:var(--navy); font-weight:900;
-  font-family:var(--font-display); font-size:clamp(22px, 3.6vw, 44px);
-  padding:12px 18px; letter-spacing:.04em; width:fit-content; line-height:1;
-  animation:slam .4s .12s cubic-bezier(.15,.85,.2,1) both;
-}
-.hero .tagline{
-  font-family:var(--font-display); font-weight:900;
-  font-size:clamp(32px, 4.6vw, 58px); color:#fff; line-height:.95;
-  letter-spacing:-.03em; text-transform:uppercase; margin:8px 0 0;
-  animation:slam .45s .28s cubic-bezier(.15,.85,.2,1) both;
-}
-.hero .subtitle{color:#B9C6CE; font-size:18px; max-width:36ch; font-style:normal; animation:slam .4s .4s both}
-.hero .chip,.hero .cta-row,.hero .price-note{animation:slam .4s .48s both}
-.cta-row{display:flex; gap:12px; flex-wrap:wrap; margin-top:6px}
-@keyframes slam{
-  0%{opacity:0; transform:translateY(40px) scale(1.08)}
-  65%{opacity:1; transform:translateY(-4px) scale(.985)}
-  100%{opacity:1; transform:none}
-}
-@keyframes strike{
-  0%{transform:scaleX(0); opacity:1}
-  62%{transform:scaleX(1); opacity:1}
-  100%{transform:scaleX(1); opacity:0}
-}
-@keyframes flash{
-  0%{opacity:0; transform:scale(.4)}
-  35%{opacity:1}
-  100%{opacity:.55; transform:scale(1)}
-}
-@media (prefers-reduced-motion: reduce){
-  .hero h1,.hero .goldbar,.hero .tagline,.hero .subtitle,.hero-cover img,.hero .chip,.hero .cta-row,.hero .price-note,.strike,.hero::before{
-    animation:none
-  }
-}
-.btn{
-  font-family:var(--font-display); font-weight:700; font-size:16px; padding:16px 22px;
-  border-radius:2px; text-decoration:none; display:inline-block; cursor:pointer; border:1px solid transparent;
-  letter-spacing:.02em;
-}
-.btn-primary{background:var(--gold); color:var(--navy)}
-.btn-ghost{background:transparent; color:var(--cream); border-color:#3C4A58}
-.price-note{font-size:13px; color:#8694A1; margin-top:2px}
-
-/* EPIGRAPHS */
-.epigraphs blockquote{
-  margin:0 0 26px; padding-left:18px; border-left:3px solid var(--gold);
-}
-.epigraphs blockquote p{font-style:italic; font-size:17px; margin-bottom:8px; color:var(--ink)}
-.epigraphs cite{font-style:normal; font-size:13px; color:var(--muted)}
-
-/* THE ARGUMENT */
-.argument .lead{font-size:19px; font-family:var(--font-display); font-weight:500; max-width:58ch}
-.two-col{display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:24px}
-@media (max-width:620px){.two-col{grid-template-columns:1fr}}
-.col h3{font-size:15px; margin-bottom:8px}
-.col p{font-size:14px; color:var(--muted)}
-
-/* CONTENTS TEASER */
-.toc-grid{display:grid; gap:2px; margin-top:18px; border-top:1px solid var(--rule)}
-.toc-row{
-  display:flex; justify-content:space-between; gap:12px; padding:10px 0;
-  border-bottom:1px solid var(--rule); font-size:14px;
-}
-.toc-row .num{color:var(--gold); font-family:var(--font-display); font-weight:700; min-width:22px; font-variant-numeric:tabular-nums; font-size:15px}
-.toc-row .ttl{flex:1; min-width:0}
-.toc-more{font-size:13px; color:var(--muted); margin-top:14px}
-
-/* AUTHOR */
-.author{display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap}
-.author .mono{
-  width:64px; height:64px; border-radius:50%; background:var(--navy); color:var(--gold);
-  display:flex; align-items:center; justify-content:center; font-family:var(--font-display);
-  font-weight:700; font-size:22px; flex-shrink:0;
-}
-.author .bio{flex:1; min-width:220px}
-
-/* CALL FOR EVIDENCE */
-.evidence{background:var(--surface); border:1px solid var(--rule); border-radius:4px; padding:24px}
-.evidence h2{font-size:20px; margin-bottom:10px}
-.evidence ul{margin:0; padding-left:18px; font-size:14px; color:var(--muted)}
-.evidence li{margin-bottom:6px}
-.confid{
-  margin-top:16px; padding-top:16px; border-top:1px solid var(--rule);
-  font-size:13px; color:var(--muted);
+.plate-fig .cap{
+  margin-top:8px; text-align:right;
+  font-family:ui-monospace, Menlo, Consolas, monospace;
+  font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted);
 }
 
-/* CONTACT / FOOTER */
-footer{background:var(--navy); color:var(--cream); padding-block:40px}
-.contact-grid{display:flex; flex-wrap:wrap; gap:28px; margin-bottom:24px}
-.contact-item .label{font-size:12px; text-transform:uppercase; letter-spacing:.1em; color:var(--gold); margin-bottom:4px}
-.contact-item .value{font-size:15px}
-.copyline{font-size:12px; color:#7E8C98; display:flex; flex-wrap:wrap; gap:6px 14px; border-top:1px solid #243041; padding-top:18px}
-.copyline a{color:#A9B6C2; text-decoration:none}
-.copyline a:hover{text-decoration:underline}
-
-.chip{
-  display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--muted);
-  border:1px solid var(--rule); padding:4px 10px; border-radius:100px; margin-bottom:16px;
+section{padding:64px 0; border-top:1px solid var(--line-hard)}
+.lead{
+  font-size:clamp(28px, 4vw, 46px); font-weight:900; line-height:1.02;
+  letter-spacing:-.035em; max-width:18ch; color:#fff;
 }
-.chip b{color:var(--gold)}
+.split{display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:28px}
+.split h3{
+  font-size:13px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--gold); margin-bottom:8px; font-family:ui-monospace, Menlo, Consolas, monospace;
+  font-weight:700;
+}
+.split p{color:var(--dim); font-size:16px}
+
+.quote{display:grid; grid-template-columns:72px 1fr; gap:8px 18px; padding:22px 0; border-bottom:1px solid var(--line)}
+.quote:last-child{border-bottom:0}
+.quote .n{
+  font-family:ui-monospace, Menlo, Consolas, monospace;
+  color:var(--gold); letter-spacing:.12em; font-size:13px; padding-top:6px;
+}
+.quote p{font-size:clamp(20px, 2.4vw, 28px); font-weight:700; line-height:1.2; letter-spacing:-.02em; color:#fff; margin:0}
+.quote cite{display:block; margin-top:8px; font-style:normal; color:var(--muted); font-size:13px; letter-spacing:.02em}
+
+.toc{margin-top:8px}
+.row{
+  display:grid; grid-template-columns:52px 1fr; gap:12px;
+  padding:9px 0; border-bottom:1px solid var(--line);
+  font-size:16px;
+}
+.row .n{font-family:ui-monospace, Menlo, Consolas, monospace; color:var(--gold); letter-spacing:.08em}
+.fine{margin-top:16px; color:var(--muted); font-size:14px; max-width:62ch}
+
+.log{display:grid; grid-template-columns:140px 1fr; gap:12px; padding:12px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); font-size:15px}
+.log time{font-family:ui-monospace, Menlo, Consolas, monospace; color:var(--muted); letter-spacing:.06em}
+
+.who h3{font-size:28px; margin-bottom:8px}
+.who p{max-width:62ch; color:var(--dim)}
+
+.call h2{font-size:clamp(28px, 4vw, 44px); letter-spacing:-.035em; max-width:12ch; margin-bottom:12px}
+.call p,.call li{color:var(--dim); font-size:16px}
+.call ul{margin:0; padding-left:18px}
+.call li{margin:0 0 8px}
+.call .lock{
+  margin-top:18px; padding-top:14px; border-top:1px solid var(--line);
+  color:var(--muted); font-size:14px;
+}
+
+footer{border-top:1px solid var(--line-hard); padding:28px 0 40px}
+.contacts{display:grid; grid-template-columns:repeat(3, 1fr); gap:18px}
+.contacts .k{
+  font-family:ui-monospace, Menlo, Consolas, monospace;
+  font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:4px;
+}
+.sign{margin-top:22px; padding-top:14px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; letter-spacing:.04em}
+
+@media (max-width:800px){
+  .opener,.split,.contacts,.quote,.log{grid-template-columns:1fr}
+  .opener > *,.split > *,.quote > *{min-width:0}
+  .block{display:block}
+  .block span{display:block; margin-bottom:6px}
+  .actions{flex-direction:column; align-items:stretch}
+  .actions a{text-align:center}
+  .deck,.taken{max-width:100%}
+  .plate-fig img{margin:18px 0 0; max-width:100%}
+  .plate-fig .cap{text-align:left}
+  .quote .n{padding-top:0}
+  h1{font-size:72px}
+}
 </style>
+</head>
+<body>
 
-<div class="hero">
-  <div class="strike" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="hero-text">
-      <div class="chip" style="border-color:#3C4A58;color:#9BA7B5">Written 2026 &middot; Published <b style="color:var(--gold)">2027</b> &middot; Paperback &amp; Kindle</div>
-      <h1>RUGBY</h1>
-      <span class="goldbar">RUINED BY DESIGN</span>
-      <div class="tagline">They didn&rsquo;t lose it. It was taken.</div>
-      <p class="subtitle">How powerful interests fenced off, sold out and starved Australia&rsquo;s first world game &mdash; and left Rugby Australia to finish the job.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="#notify">Notify me at launch</a>
-        <a class="btn btn-ghost" href="#argument">Read the argument</a>
-      </div>
-      <div class="price-note">Not on sale yet. The price is set at launch.</div>
+<header class="plate">
+  <div class="marks" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="sheet">
+    <div class="block">
+      <span>Fig. 01 &nbsp; The running game, disassembled</span>
+      <span>1864 — 2027</span>
     </div>
-    <div class="hero-cover">
-      <img src="cover.png" alt="Rugby, Ruined By Design — book cover">
+    <div class="opener">
+      <div>
+        <h1>RUGBY</h1>
+        <span class="gold">RUINED BY DESIGN</span>
+        <p class="taken">They didn&rsquo;t lose it. It was taken.</p>
+        <p class="deck">How powerful interests fenced off, sold out and starved Australia&rsquo;s first world game &mdash; and left Rugby Australia to finish the job.</p>
+        <div class="actions">
+          <a class="go" href="#notify">Notify me at launch</a>
+          <a class="no" href="#argument">Read the argument</a>
+        </div>
+        <p class="note">Written 2026. Published 2027. Paperback &amp; Kindle. Not on sale yet.</p>
+      </div>
+      <figure class="plate-fig">
+        <img src="cover.png" alt="Rugby, Ruined By Design — the cover">
+        <figcaption class="cap">Cover plate &nbsp; Front</figcaption>
+      </figure>
     </div>
   </div>
-</div>
+</header>
 
-<section class="epigraphs">
-  <div class="wrap">
-    <div class="eyebrow">In the book&rsquo;s own words</div>
-    <blockquote>
-      <p>&ldquo;There are 550 million reasons for doing this.&rdquo;</p>
-      <cite>&mdash; Louis Luyt, SARFU president, on the ten-year, US$555 million SANZAR&ndash;News Corporation broadcasting deal &mdash; signed the day before the 1995 World Cup final, at Ellis Park, 23 June 1995</cite>
-    </blockquote>
-    <blockquote>
-      <p>&ldquo;For the benefit of those who will seek to misconstrue this deal, let me be very clear: News Corp. is not going to run Rugby Union.&rdquo;</p>
-      <cite>&mdash; Rupert Murdoch, on the News Corporation&ndash;SANZAR broadcasting agreement, 1995</cite>
-    </blockquote>
-    <blockquote>
-      <p>&ldquo;For two long decades, Australian rugby has rotted from its head office to its heartland. The once-proud and powerful code is fractured in so many places, in so many ways, few believe it can be rebuilt.&rdquo;</p>
-      <cite>&mdash; The Guardian, February 2024</cite>
-    </blockquote>
-    <blockquote>
-      <p>&ldquo;Rugby Australia has chopped all the trees down and been a fantastic logging business and they&rsquo;ve built massive timber mills &mdash; but they&rsquo;ve forgotten to plant any new trees.&rdquo;</p>
-      <cite>&mdash; Brett Papworth, former Wallaby, on the resourcing of community Rugby</cite>
-    </blockquote>
+<section>
+  <div class="sheet">
+    <p class="fig">Fig. 02 &nbsp; On the record</p>
+    <div class="quote">
+      <div class="n">01</div>
+      <div>
+        <p>&ldquo;There are 550 million reasons for doing this.&rdquo;</p>
+        <cite>Louis Luyt, SARFU president, on the ten-year, US$555 million SANZAR&ndash;News Corporation broadcasting deal &mdash; signed the day before the 1995 World Cup final, at Ellis Park, 23 June 1995</cite>
+      </div>
+    </div>
+    <div class="quote">
+      <div class="n">02</div>
+      <div>
+        <p>&ldquo;For the benefit of those who will seek to misconstrue this deal, let me be very clear: News Corp. is not going to run Rugby Union.&rdquo;</p>
+        <cite>Rupert Murdoch, on the News Corporation&ndash;SANZAR broadcasting agreement, 1995</cite>
+      </div>
+    </div>
+    <div class="quote">
+      <div class="n">03</div>
+      <div>
+        <p>&ldquo;For two long decades, Australian rugby has rotted from its head office to its heartland. The once-proud and powerful code is fractured in so many places, in so many ways, few believe it can be rebuilt.&rdquo;</p>
+        <cite>The Guardian, February 2024</cite>
+      </div>
+    </div>
+    <div class="quote">
+      <div class="n">04</div>
+      <div>
+        <p>&ldquo;Rugby Australia has chopped all the trees down and been a fantastic logging business and they&rsquo;ve built massive timber mills &mdash; but they&rsquo;ve forgotten to plant any new trees.&rdquo;</p>
+        <cite>Brett Papworth, former Wallaby, on the resourcing of community Rugby</cite>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="argument" id="argument">
-  <div class="wrap">
-    <div class="eyebrow">The argument</div>
-    <h2 class="lead">Rugby Union&rsquo;s decline in Australia wasn&rsquo;t an accident. It was the predictable result of every powerful party benefiting from the same outcome &mdash; and a code too poorly run to climb out of it.</h2>
-    <div class="two-col">
-      <div class="col">
+  <div class="sheet">
+    <p class="fig">Fig. 03 &nbsp; The argument</p>
+    <h2 class="lead">Rugby Union&rsquo;s decline in Australia wasn&rsquo;t an accident.</h2>
+    <div class="split">
+      <div>
         <h3>The outside pressure</h3>
         <p>Two television networks, a global media corporation, a rival football code, governments at every level, and the gambling industry that now underwrites professional sport &mdash; all pointed the same way for thirty years.</p>
       </div>
-      <div class="col">
+      <div>
         <h3>The self-inflicted damage</h3>
         <p>The people who governed Rugby Union wasted a once-in-a-generation windfall, recruited the wrong players at the wrong prices, lost a state from the map, and broke a twenty-five-year broadcasting relationship on the eve of a pandemic.</p>
       </div>
     </div>
+    <p class="deck" style="margin-top:22px">It was the predictable result of every powerful party benefiting from the same outcome &mdash; and a code too poorly run to climb out of it.</p>
   </div>
 </section>
 
-<section class="contents">
-  <div class="wrap">
-    <div class="eyebrow">Inside the book</div>
-    <h2>20 chapters, fully sourced</h2>
-    <div class="toc-grid">
-      <div class="toc-row"><span class="num">01</span><span class="ttl">The Forty-Four-Year Head Start</span></div>
-      <div class="toc-row"><span class="num">02</span><span class="ttl">Nineteen Ninety-Five: The Year The Game Was Bought</span></div>
-      <div class="toc-row"><span class="num">03</span><span class="ttl">The Super League War And The Ownership Of Winter</span></div>
-      <div class="toc-row"><span class="num">04</span><span class="ttl">Behind The Paywall</span></div>
-      <div class="toc-row"><span class="num">05</span><span class="ttl">The Law That Picked Sides</span></div>
-      <div class="toc-row"><span class="num">06</span><span class="ttl">The Money In: What The Game Was Given</span></div>
-      <div class="toc-row"><span class="num">07</span><span class="ttl">The Botched Deals</span></div>
-      <div class="toc-row"><span class="num">08</span><span class="ttl">Buying The Enemy&rsquo;s Cast-Offs</span></div>
-      <div class="toc-row"><span class="num">09</span><span class="ttl">The Old Boys</span></div>
-      <div class="toc-row"><span class="num">10</span><span class="ttl">The Northern Strategy</span></div>
-      <div class="toc-row"><span class="num">11</span><span class="ttl">The Children We Left Behind</span></div>
-      <div class="toc-row"><span class="num">12</span><span class="ttl">The Talent Drain</span></div>
-      <div class="toc-row"><span class="num">13</span><span class="ttl">Stadiums, Grants And The Government Tilt</span></div>
-      <div class="toc-row"><span class="num">14</span><span class="ttl">Follow The Bets</span></div>
-      <div class="toc-row"><span class="num">15</span><span class="ttl">The Self-Inflicted Decade</span></div>
-      <div class="toc-row"><span class="num">16</span><span class="ttl">The Rap Sheet: What Was Actually Proven</span></div>
-      <div class="toc-row"><span class="num">17</span><span class="ttl">This Just Does Not Add Up (Do The Math)</span></div>
-      <div class="toc-row"><span class="num">18</span><span class="ttl">The World Game Left At Home</span></div>
-      <div class="toc-row"><span class="num">19</span><span class="ttl">Twenty Twenty-Five, The Lions, And The 2027 Reckoning</span></div>
-      <div class="toc-row"><span class="num">20</span><span class="ttl">Ruined By Design</span></div>
+<section>
+  <div class="sheet">
+    <p class="fig">Fig. 04 &nbsp; Twenty chapters, fully sourced</p>
+    <div class="toc">
+      <div class="row"><span class="n">01</span><span>The Forty-Four-Year Head Start</span></div>
+      <div class="row"><span class="n">02</span><span>Nineteen Ninety-Five: The Year The Game Was Bought</span></div>
+      <div class="row"><span class="n">03</span><span>The Super League War And The Ownership Of Winter</span></div>
+      <div class="row"><span class="n">04</span><span>Behind The Paywall</span></div>
+      <div class="row"><span class="n">05</span><span>The Law That Picked Sides</span></div>
+      <div class="row"><span class="n">06</span><span>The Money In: What The Game Was Given</span></div>
+      <div class="row"><span class="n">07</span><span>The Botched Deals</span></div>
+      <div class="row"><span class="n">08</span><span>Buying The Enemy&rsquo;s Cast-Offs</span></div>
+      <div class="row"><span class="n">09</span><span>The Old Boys</span></div>
+      <div class="row"><span class="n">10</span><span>The Northern Strategy</span></div>
+      <div class="row"><span class="n">11</span><span>The Children We Left Behind</span></div>
+      <div class="row"><span class="n">12</span><span>The Talent Drain</span></div>
+      <div class="row"><span class="n">13</span><span>Stadiums, Grants And The Government Tilt</span></div>
+      <div class="row"><span class="n">14</span><span>Follow The Bets</span></div>
+      <div class="row"><span class="n">15</span><span>The Self-Inflicted Decade</span></div>
+      <div class="row"><span class="n">16</span><span>The Rap Sheet: What Was Actually Proven</span></div>
+      <div class="row"><span class="n">17</span><span>This Just Does Not Add Up (Do The Math)</span></div>
+      <div class="row"><span class="n">18</span><span>The World Game Left At Home</span></div>
+      <div class="row"><span class="n">19</span><span>Twenty Twenty-Five, The Lions, And The 2027 Reckoning</span></div>
+      <div class="row"><span class="n">20</span><span>Ruined By Design</span></div>
     </div>
-    <p class="toc-more">Every factual claim is sourced in the Notes and Sources section, chapter by chapter. Opinion and interpretation are marked as such throughout.</p>
+    <p class="fine">Every factual claim is sourced in the Notes and Sources section, chapter by chapter. Opinion and interpretation are marked as such throughout.</p>
   </div>
 </section>
 
-<section class="updates">
-  <div class="wrap">
-    <div class="eyebrow">Updates</div>
-    <h2 style="font-size:20px;margin-bottom:14px">Corrections &amp; progress notices</h2>
-    <p style="font-size:14px;color:var(--muted);margin-bottom:20px">Not a blog &mdash; a short, dated log of corrections, launch news, and progress on Book Two. Matches the book&rsquo;s own promise: every claim stays open to being confirmed, corrected or expanded.</p>
-    <div class="toc-grid">
-      <div class="toc-row"><span class="ttl" style="color:var(--muted)">13 Dec 2026</span><span class="ttl" style="text-align:right">Site is up. The book is not on sale yet.</span></div>
-    </div>
+<section>
+  <div class="sheet">
+    <p class="fig">Fig. 05 &nbsp; Corrections and progress</p>
+    <p class="fine" style="margin-top:0">Not a blog. A short, dated log of corrections, launch news, and progress on Book Two. Every claim stays open to being confirmed, corrected or expanded.</p>
+    <div class="log"><time>13 Dec 2026</time><span>Site is up. The book is not on sale yet.</span></div>
   </div>
 </section>
 
-<section class="author">
-  <div class="wrap">
-    <div class="eyebrow">The author</div>
-    <div class="author">
-      <div class="mono">SK</div>
-      <div class="bio">
-        <h3 style="font-size:17px;margin-bottom:6px">Scott G. Kennedy</h3>
-        <p>Rugby Union began for Scott in the mid-1960s on the Northern Beaches of Sydney. He played club Rugby into his forties, and has followed the Wallabies the way you follow family ever since &mdash; through the thin years, the two World Cups, and the decline this book sets out to explain.</p>
-      </div>
-    </div>
+<section class="who">
+  <div class="sheet">
+    <p class="fig">Fig. 06 &nbsp; The author</p>
+    <h3>Scott G. Kennedy</h3>
+    <p>Rugby Union began for Scott in the mid-1960s on the Northern Beaches of Sydney. He played club Rugby into his forties, and has followed the Wallabies the way you follow family ever since &mdash; through the thin years, the two World Cups, and the decline this book sets out to explain.</p>
   </div>
 </section>
 
-<section id="notify">
-  <div class="wrap">
-    <div class="evidence">
-      <h2>If you were in the room</h2>
-      <p style="font-size:14px">This book is built from the public record &mdash; but the public record isn&rsquo;t the whole record. If you can confirm a detail, correct one, or add something the record has missed, the author wants to hear from you.</p>
-      <ul>
-        <li>A boardroom, a broadcast negotiation, a government office, a state union, a club committee &mdash; any first-hand account, with documents where you have them.</li>
-        <li>One condition: bring the receipts. A document behind a recollection can move a great deal; a recollection alone moves nothing.</li>
-        <li>Confidentiality is a priority &mdash; ask, and your identity is protected.</li>
-      </ul>
-      <div class="confid">Every claim in this book stays open to being confirmed, corrected or expanded. Later editions will carry what comes in.</div>
-    </div>
+<section id="notify" class="call">
+  <div class="sheet">
+    <p class="fig">Fig. 07 &nbsp; If you were in the room</p>
+    <h2>Bring the receipts.</h2>
+    <p>This book is built from the public record &mdash; but the public record isn&rsquo;t the whole record. If you can confirm a detail, correct one, or add something the record has missed, the author wants to hear from you.</p>
+    <ul>
+      <li>A boardroom, a broadcast negotiation, a government office, a state union, a club committee &mdash; any first-hand account, with documents where you have them.</li>
+      <li>One condition: bring the receipts. A document behind a recollection can move a great deal; a recollection alone moves nothing.</li>
+      <li>Confidentiality is a priority &mdash; ask, and your identity is protected.</li>
+    </ul>
+    <p class="lock">Every claim in this book stays open to being confirmed, corrected or expanded. Later editions will carry what comes in.</p>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">
-    <div class="contact-grid">
-      <div class="contact-item">
-        <div class="label">Email</div>
-        <div class="value">info@themarketinggroup.com.au</div>
-      </div>
-      <div class="contact-item">
-        <div class="label">Web</div>
-        <div class="value">www.rugbyruinedbydesign.com.au</div>
-      </div>
-      <div class="contact-item">
-        <div class="label">Publisher</div>
-        <div class="value">The Marketing Group Pty Ltd</div>
-      </div>
+  <div class="sheet">
+    <div class="contacts">
+      <div><div class="k">Email</div><div>info@themarketinggroup.com.au</div></div>
+      <div><div class="k">Web</div><div>www.rugbyruinedbydesign.com.au</div></div>
+      <div><div class="k">Publisher</div><div>The Marketing Group Pty Ltd</div></div>
     </div>
-    <div class="copyline">
-      <span>Written 2026. Published 2027. &copy; Scott G. Kennedy.</span>
-          </div>
+    <div class="sign">Written 2026. Published 2027. &copy; Scott G. Kennedy.</div>
   </div>
 </footer>
 
