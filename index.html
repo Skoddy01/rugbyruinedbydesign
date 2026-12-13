@@ -10,7 +10,8 @@
   --ink:#ECE7DA;
   --muted:#7F97A4;
   --dim:#B9C6CE;
-  --gold:#C9A24A;
+  --green:#00843D;
+  --gold:#FFCD00;
   --line:#253847;
   --line-hard:#8FA7B4;
 }
@@ -33,9 +34,9 @@ a{color:inherit}
 .fig{
   font-family:ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   font-size:12px; letter-spacing:.22em; text-transform:uppercase;
-  color:var(--muted); margin:0 0 14px;
+  color:var(--gold); margin:0 0 14px;
 }
-h1,h2,h3{font-weight:900; letter-spacing:-.03em; margin:0; text-wrap:balance}
+h1,h2,h3{font-weight:900; letter-spacing:-.03em; margin:0; text-wrap:balance; color:var(--gold)}
 p{margin:0 0 14px}
 
 /* opening */
@@ -60,7 +61,7 @@ p{margin:0 0 14px}
 .opener{display:grid; grid-template-columns:1.35fr .65fr; gap:36px; align-items:end}
 h1{
   font-size:clamp(84px, 15vw, 188px);
-  line-height:.76; color:#fff; letter-spacing:-.055em;
+  line-height:.76; color:var(--gold); letter-spacing:-.055em;
 }
 .gold{
   display:block; width:fit-content; margin-top:10px;
@@ -79,10 +80,10 @@ h1{
 .actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:26px}
 .actions a{
   text-decoration:none; font-weight:900; letter-spacing:.04em; text-transform:uppercase;
-  font-size:14px; padding:14px 16px; border:2px solid var(--gold);
+  font-size:14px; padding:14px 16px; border:2px solid var(--green);
 }
-.actions a.go{background:var(--gold); color:var(--bg)}
-.actions a.no{color:var(--gold); background:transparent}
+.actions a.go{background:var(--green); color:#fff}
+.actions a.no{color:var(--green); background:transparent}
 .note{margin-top:12px; color:var(--muted); font-size:13px; letter-spacing:.04em}
 .plate-fig{margin:0}
 .plate-fig img{
@@ -98,7 +99,7 @@ h1{
 section{padding:64px 0; border-top:1px solid var(--line-hard)}
 .lead{
   font-size:clamp(28px, 4vw, 46px); font-weight:900; line-height:1.02;
-  letter-spacing:-.035em; max-width:18ch; color:#fff;
+  letter-spacing:-.035em; max-width:18ch; color:var(--gold);
 }
 .split{display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:28px}
 .split h3{
@@ -112,7 +113,7 @@ section{padding:64px 0; border-top:1px solid var(--line-hard)}
 .quote:last-child{border-bottom:0}
 .quote .n{
   font-family:ui-monospace, Menlo, Consolas, monospace;
-  color:var(--gold); letter-spacing:.12em; font-size:13px; padding-top:6px;
+  color:var(--green); letter-spacing:.12em; font-size:13px; padding-top:6px;
 }
 .quote p{font-size:clamp(20px, 2.4vw, 28px); font-weight:700; line-height:1.2; letter-spacing:-.02em; color:#fff; margin:0}
 .quote cite{display:block; margin-top:8px; font-style:normal; color:var(--muted); font-size:13px; letter-spacing:.02em}
@@ -123,7 +124,7 @@ section{padding:64px 0; border-top:1px solid var(--line-hard)}
   padding:9px 0; border-bottom:1px solid var(--line);
   font-size:16px;
 }
-.row .n{font-family:ui-monospace, Menlo, Consolas, monospace; color:var(--gold); letter-spacing:.08em}
+.row .n{font-family:ui-monospace, Menlo, Consolas, monospace; color:var(--green); letter-spacing:.08em}
 .fine{margin-top:16px; color:var(--muted); font-size:14px; max-width:62ch}
 
 .log{display:grid; grid-template-columns:140px 1fr; gap:12px; padding:12px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); font-size:15px}
@@ -145,7 +146,7 @@ footer{border-top:1px solid var(--line-hard); padding:28px 0 40px}
 .contacts{display:grid; grid-template-columns:repeat(3, 1fr); gap:18px}
 .contacts .k{
   font-family:ui-monospace, Menlo, Consolas, monospace;
-  font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:4px;
+  font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--green); margin-bottom:4px;
 }
 .sign{margin-top:22px; padding-top:14px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; letter-spacing:.04em}
 
@@ -183,7 +184,7 @@ footer{border-top:1px solid var(--line-hard); padding:28px 0 40px}
           <a class="go" href="#notify">Notify me at launch</a>
           <a class="no" href="#argument">Read the argument</a>
         </div>
-        <p class="note">Written 2026. Published 2027. Paperback &amp; Kindle. Not on sale yet.</p>
+        <p class="note">Written 2026. Published 2027. Paperback &amp; Kindle. On sale early 2027.</p>
       </div>
       <figure class="plate-fig">
         <img src="cover.png" alt="Rugby, Ruined By Design — the cover">
