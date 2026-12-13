@@ -79,13 +79,12 @@ h1{
 }
 .taken span{display:block}
 .deck{margin-top:18px; max-width:38ch; color:var(--dim); font-size:18px}
-.actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:26px}
+.actions{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:26px}
 .actions a{
   text-decoration:none; font-weight:900; letter-spacing:.04em; text-transform:uppercase;
-  font-size:14px; padding:14px 16px; border:2px solid var(--gold);
+  font-size:14px; padding:14px 16px; border:2px solid #00843D; text-align:center;
+  color:#FFCD00; background:transparent;
 }
-.actions a.go{background:#00843D; color:#FFCD00; border-color:#00843D}
-.actions a.no{color:#FFCD00; background:transparent; border-color:#00843D}
 .note{margin-top:12px; color:var(--muted); font-size:13px; letter-spacing:.04em}
 .plate-fig{margin:77px 0 0}
 .plate-fig img{
@@ -145,6 +144,7 @@ section{padding:64px 0; border-top:1px solid var(--line-hard)}
   color:var(--muted); font-size:14px;
 }
 
+.notify{margin-top:22px}
 .notify h2{font-size:28px; font-weight:900; margin-bottom:8px}
 .notify p{max-width:42ch; color:var(--dim); font-size:17px}
 .notify form{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; max-width:640px}
@@ -178,8 +178,7 @@ footer{border-top:1px solid var(--line-hard); padding:28px 0 40px}
   .block{display:block}
   .block span{display:block; margin-bottom:6px}
   .notify form{flex-direction:column; align-items:stretch}
-  .actions{flex-direction:column; align-items:stretch}
-  .actions a{text-align:center}
+  .actions{grid-template-columns:1fr}
   .deck,.taken{max-width:100%}
   .plate-fig{margin:0}
   .plate-fig img{margin:18px 0 0; max-width:100%}
@@ -205,10 +204,23 @@ footer{border-top:1px solid var(--line-hard); padding:28px 0 40px}
         <p class="taken"><span>They didn&rsquo;t lose it.</span><span>It was taken.</span></p>
         <p class="deck">How powerful interests fenced off, sold out and starved Australia&rsquo;s first world game &mdash; and left Rugby Australia to finish the job.</p>
         <div class="actions">
-          <a class="go" href="#notify">Notify me at launch</a>
-          <a class="no" href="#argument">Read the argument</a>
+          <a href="#argument">Read the argument</a>
+          <a href="#chapters">20 Chapters</a>
         </div>
         <p class="note">Written 2026. Published 2027. Paperback &amp; Kindle. On sale early 2027.</p>
+        <div id="notify" class="notify">
+          <h2>Notify me at launch</h2>
+          <p class="signup">One email, when the paperback and Kindle go on sale. Nothing else.</p>
+          <form class="signup" action="https://formsubmit.co/info@themarketinggroup.com.au" method="POST">
+            <input type="email" name="email" required placeholder="Your email" autocomplete="email" aria-label="Your email">
+            <input type="hidden" name="_subject" value="Notify me at launch — Rugby, Ruined By Design">
+            <input type="hidden" name="_next" value="https://rugbyruinedbydesign.com.au/?notified=1">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+            <button type="submit">Notify me</button>
+          </form>
+          <p class="thanks">You&rsquo;re on the list. We&rsquo;ll email you when the book is on sale.</p>
+        </div>
       </div>
       <figure class="plate-fig">
         <img src="cover.png" alt="Rugby, Ruined By Design — the cover">
@@ -217,22 +229,6 @@ footer{border-top:1px solid var(--line-hard); padding:28px 0 40px}
     </div>
   </div>
 </header>
-
-<section id="notify" class="notify">
-  <div class="sheet">
-    <h2>Notify me at launch</h2>
-    <p class="signup">One email, when the paperback and Kindle go on sale. Nothing else.</p>
-    <form class="signup" action="https://formsubmit.co/info@themarketinggroup.com.au" method="POST">
-      <input type="email" name="email" required placeholder="Your email" autocomplete="email" aria-label="Your email">
-      <input type="hidden" name="_subject" value="Notify me at launch — Rugby, Ruined By Design">
-      <input type="hidden" name="_next" value="https://rugbyruinedbydesign.com.au/?notified=1">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
-      <button type="submit">Notify me</button>
-    </form>
-    <p class="thanks">You&rsquo;re on the list. We&rsquo;ll email you when the book is on sale.</p>
-  </div>
-</section>
 
 <section>
   <div class="sheet">
@@ -286,7 +282,7 @@ footer{border-top:1px solid var(--line-hard); padding:28px 0 40px}
   </div>
 </section>
 
-<section>
+<section id="chapters">
   <div class="sheet">
     <p class="fig">Fig. 04 &nbsp; Twenty chapters, fully sourced</p>
     <div class="toc">
