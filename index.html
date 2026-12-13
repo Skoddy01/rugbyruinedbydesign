@@ -58,7 +58,7 @@ p{margin:0 0 14px}
   font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:#00843D;
   border-bottom:1px solid var(--line-hard); padding-bottom:10px; margin-bottom:28px;
 }
-.opener{display:grid; grid-template-columns:1fr; gap:28px; align-items:start}
+.opener{display:grid; grid-template-columns:minmax(0,1fr) 510px; gap:36px; align-items:start}
 h1{
   font-size:clamp(84px, 15vw, 188px);
   line-height:.76; color:#fff; letter-spacing:-.055em;
@@ -87,11 +87,11 @@ h1{
 .note{margin-top:12px; color:var(--muted); font-size:13px; letter-spacing:.04em}
 .plate-fig{margin:0}
 .plate-fig img{
-  width:100%; max-width:510px; display:block; margin-left:0;
+  width:510px; max-width:100%; display:block; margin-left:auto;
   border:1px solid var(--line-hard);
 }
 .plate-fig .cap{
-  margin-top:8px; text-align:left;
+  margin-top:8px; text-align:right;
   font-family:ui-monospace, Menlo, Consolas, monospace;
   font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted);
 }
