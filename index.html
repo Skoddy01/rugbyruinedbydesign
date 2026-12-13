@@ -33,9 +33,10 @@ a{color:inherit}
 .fig{
   font-family:ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   font-size:12px; letter-spacing:.22em; text-transform:uppercase;
-  color:var(--muted); margin:0 0 14px;
+  color:#00843D; margin:0 0 14px;
 }
 h1,h2,h3{font-weight:900; letter-spacing:-.03em; margin:0; text-wrap:balance}
+h2,h3{color:#00843D}
 p{margin:0 0 14px}
 
 /* opening */
@@ -54,7 +55,7 @@ p{margin:0 0 14px}
 .block{
   display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
   font-family:ui-monospace, Menlo, Consolas, monospace;
-  font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted);
+  font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:#00843D;
   border-bottom:1px solid var(--line-hard); padding-bottom:10px; margin-bottom:28px;
 }
 .opener{display:grid; grid-template-columns:1.35fr .65fr; gap:36px; align-items:end}
@@ -98,12 +99,12 @@ h1{
 section{padding:64px 0; border-top:1px solid var(--line-hard)}
 .lead{
   font-size:clamp(28px, 4vw, 46px); font-weight:900; line-height:1.02;
-  letter-spacing:-.035em; max-width:18ch; color:#fff;
+  letter-spacing:-.035em; max-width:18ch; color:#00843D;
 }
 .split{display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:28px}
 .split h3{
   font-size:13px; letter-spacing:.16em; text-transform:uppercase;
-  color:var(--gold); margin-bottom:8px; font-family:ui-monospace, Menlo, Consolas, monospace;
+  color:#00843D; margin-bottom:8px; font-family:ui-monospace, Menlo, Consolas, monospace;
   font-weight:700;
 }
 .split p{color:var(--dim); font-size:16px}
@@ -112,18 +113,18 @@ section{padding:64px 0; border-top:1px solid var(--line-hard)}
 .quote:last-child{border-bottom:0}
 .quote .n{
   font-family:ui-monospace, Menlo, Consolas, monospace;
-  color:var(--gold); letter-spacing:.12em; font-size:13px; padding-top:6px;
+  color:#00843D; letter-spacing:.12em; font-size:13px; padding-top:6px;
 }
 .quote p{font-size:clamp(20px, 2.4vw, 28px); font-weight:700; line-height:1.2; letter-spacing:-.02em; color:#fff; margin:0}
 .quote cite{display:block; margin-top:8px; font-style:normal; color:var(--muted); font-size:13px; letter-spacing:.02em}
 
-.toc{margin-top:8px}
+.toc{margin-top:8px; display:grid; grid-template-rows:repeat(10, auto); grid-auto-flow:column; column-gap:36px}
 .row{
   display:grid; grid-template-columns:52px 1fr; gap:12px;
   padding:9px 0; border-bottom:1px solid var(--line);
   font-size:16px;
 }
-.row .n{font-family:ui-monospace, Menlo, Consolas, monospace; color:var(--gold); letter-spacing:.08em}
+.row .n{font-family:ui-monospace, Menlo, Consolas, monospace; color:#00843D; letter-spacing:.08em}
 .fine{margin-top:16px; color:var(--muted); font-size:14px; max-width:62ch}
 
 .log{display:grid; grid-template-columns:140px 1fr; gap:12px; padding:12px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); font-size:15px}
@@ -132,7 +133,7 @@ section{padding:64px 0; border-top:1px solid var(--line-hard)}
 .who h3{font-size:28px; margin-bottom:8px}
 .who p{max-width:62ch; color:var(--dim)}
 
-.call h2{font-size:clamp(28px, 4vw, 44px); letter-spacing:-.035em; max-width:12ch; margin-bottom:12px}
+.call h2{font-size:clamp(28px, 4vw, 44px); letter-spacing:-.035em; margin-bottom:12px; white-space:nowrap}
 .call p,.call li{color:var(--dim); font-size:16px}
 .call ul{margin:0; padding-left:18px}
 .call li{margin:0 0 8px}
@@ -145,12 +146,13 @@ footer{border-top:1px solid var(--line-hard); padding:28px 0 40px}
 .contacts{display:grid; grid-template-columns:repeat(3, 1fr); gap:18px}
 .contacts .k{
   font-family:ui-monospace, Menlo, Consolas, monospace;
-  font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:4px;
+  font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:#00843D; margin-bottom:4px;
 }
 .sign{margin-top:22px; padding-top:14px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; letter-spacing:.04em}
 
 @media (max-width:800px){
   .opener,.split,.contacts,.quote,.log{grid-template-columns:1fr}
+  .toc{grid-template-rows:none; grid-template-columns:1fr; grid-auto-flow:row}
   .opener > *,.split > *,.quote > *{min-width:0}
   .block{display:block}
   .block span{display:block; margin-bottom:6px}
@@ -278,7 +280,7 @@ footer{border-top:1px solid var(--line-hard); padding:28px 0 40px}
   <div class="sheet">
     <p class="fig">Fig. 05 &nbsp; Corrections and progress</p>
     <p class="fine" style="margin-top:0">Not a blog. A short, dated log of corrections, launch news, and progress on Book Two. Every claim stays open to being confirmed, corrected or expanded.</p>
-    <div class="log"><time>13 Dec 2026</time><span>Site is up. The book is not on sale yet.</span></div>
+    <div class="log"><time>13 Dec 2026</time><span>Site is up. The book goes on sale early 2027.</span></div>
   </div>
 </section>
 
