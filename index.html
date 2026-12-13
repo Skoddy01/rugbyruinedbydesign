@@ -98,7 +98,7 @@ h1{
 
 section{padding:64px 0; border-top:1px solid var(--line-hard)}
 .lead{
-  font-size:clamp(28px, 4vw, 46px); font-weight:900; line-height:1.02;
+  font-size:28px; font-weight:900; line-height:1.02;
   letter-spacing:-.035em; max-width:18ch; color:#00843D;
 }
 .split{display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:28px}
@@ -107,7 +107,8 @@ section{padding:64px 0; border-top:1px solid var(--line-hard)}
   color:#00843D; margin-bottom:8px; font-family:ui-monospace, Menlo, Consolas, monospace;
   font-weight:700;
 }
-.split p{color:var(--dim); font-size:16px}
+.split p{color:var(--dim); font-size:17px; font-weight:400}
+.argument .deck{font-size:17px; font-weight:400}
 
 .quote{display:grid; grid-template-columns:72px 1fr; gap:8px 18px; padding:22px 0; border-bottom:1px solid var(--line)}
 .quote:last-child{border-bottom:0}
@@ -130,11 +131,11 @@ section{padding:64px 0; border-top:1px solid var(--line-hard)}
 .log{display:grid; grid-template-columns:140px 1fr; gap:12px; padding:12px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); font-size:15px}
 .log time{font-family:ui-monospace, Menlo, Consolas, monospace; color:var(--muted); letter-spacing:.06em}
 
-.who h3{font-size:28px; margin-bottom:8px}
-.who p{max-width:62ch; color:var(--dim)}
+.who h3{font-size:28px; font-weight:900; margin-bottom:8px}
+.who p{max-width:62ch; color:var(--dim); font-size:17px; font-weight:400}
 
-.call h2{font-size:clamp(28px, 4vw, 44px); letter-spacing:-.035em; margin-bottom:12px; white-space:nowrap}
-.call p,.call li{color:var(--dim); font-size:16px}
+.call h2{font-size:28px; font-weight:900; letter-spacing:-.035em; margin-bottom:12px; white-space:nowrap}
+.call p,.call li{color:var(--dim); font-size:17px; font-weight:400}
 .call ul{margin:0; padding-left:18px}
 .call li{margin:0 0 8px}
 .call .lock{
