@@ -23,6 +23,18 @@ body{
   line-height:1.45;
 }
 a{color:inherit}
+.directory{
+  position:sticky; top:0; z-index:5;
+  display:flex; flex-wrap:wrap; gap:8px 16px; align-items:baseline;
+  padding:12px 28px;
+  background:rgba(12,22,33,.96);
+  border-bottom:1px solid var(--line-hard);
+  font-family:ui-monospace, Menlo, Consolas, monospace;
+  font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.directory a{color:#00843D; text-decoration:none}
+.directory a:hover,.directory a[aria-current="page"]{color:#F2A900}
+.directory .lab{color:#7F97A4}
 img{max-width:100%; display:block}
 .sheet{max-width:1120px; margin:0 auto; padding:0 28px}
 .top{

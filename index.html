@@ -39,8 +39,9 @@ a{color:inherit}
   font-size:12px; letter-spacing:.12em; text-transform:uppercase;
 }
 .directory a{color:#00843D; text-decoration:none}
-.directory a:hover{color:#F2A900}
+.directory a:hover,.directory a[aria-current="page"]{color:#F2A900}
 .directory .lab{color:#7F97A4}
+#order,#argument,#chapters{scroll-margin-top:72px}
 .sheet{max-width:1120px; margin:0 auto; padding:0 28px}
 .fig{
   font-family:ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -208,15 +209,17 @@ footer{border-top:1px solid var(--line-hard); padding:28px 0 40px}
 
 <nav class="directory" aria-label="Directory">
   <span class="lab">Directory</span>
-  <a href="#argument">The argument</a>
-  <a href="#chapters">Chapters</a>
-  <a href="record/timeline/">Timeline</a>
-  <a href="record/money/">The money</a>
-  <a href="record/broadcast/">The rights</a>
-  <a href="record/law/">The law</a>
-  <a href="record/world/">The world game</a>
-  <a href="record/funding/">Public money</a>
-  <a href="record/sources/">What was proved</a>
+  <a href="/" aria-current="page">Home</a>
+  <a href="/#order">Order The Book</a>
+  <a href="/#argument">The argument</a>
+  <a href="/#chapters">Chapters</a>
+  <a href="/record/timeline/">Timeline</a>
+  <a href="/record/money/">The money</a>
+  <a href="/record/broadcast/">The rights</a>
+  <a href="/record/law/">The law</a>
+  <a href="/record/world/">The world game</a>
+  <a href="/record/funding/">Public money</a>
+  <a href="/record/sources/">What was proved</a>
 </nav>
 
 <header class="plate">
@@ -237,7 +240,7 @@ footer{border-top:1px solid var(--line-hard); padding:28px 0 40px}
           <a href="#chapters">20 Chapters</a>
         </div>
         <p class="note">Written 2026. Published 2027. Paperback, Kindle and audiobook. On sale early 2027.</p>
-        <div id="notify" class="notify">
+        <div id="order" class="notify">
           <h2>Notify me at launch</h2>
           <p class="signup">One email, when the paperback, Kindle and audiobook go on sale in early 2027.<br>Nothing else.</p>
           <form class="signup" action="https://formsubmit.co/a6ddb4ab052dc39e8675c62a09678058" method="POST">
