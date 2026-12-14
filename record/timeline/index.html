@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timeline — The Record — Rugby, Ruined By Design</title>
+<link rel="stylesheet" href="../record.css">
+</head>
+<body>
+<div class="sheet">
+  <div class="top">
+    <a href="../../index.html">Rugby, Ruined By Design</a>
+    <a href="../index.html">The Record</a>
+  </div>
+  <main class="page">
+    <p class="fig">Appendix A · 1858–2030</p>
+    <h1>Five clocks. One slider.</h1>
+    <p class="deck">Each row is a timeline from the book. Slide sideways. The gold line is the year you are on. They were wound in different decades. They strike together at Fiji, in 2023.</p>
+    <nav class="navcards" aria-label="Appendices">
+      <a href="../index.html">All</a>
+      <a href="./" aria-current="page">A Timeline</a>
+      <a href="../money/">B Money</a>
+      <a href="../broadcast/">C Rights</a>
+      <a href="../law/">D Law</a>
+      <a href="../world/">E World</a>
+      <a href="../funding/">F Funding</a>
+      <a href="../sources/">G Proved</a>
+    </nav>
+    <div class="legend" id="legend"></div>
+    <div class="graph">
+      <div class="lanenames" id="names"></div>
+      <div class="viewport" id="vp" tabindex="0" aria-label="Sliding timeline. Scroll sideways, or use the year bar.">
+        <div class="playhead" aria-hidden="true"></div>
+        <div class="track" id="track"></div>
+      </div>
+    </div>
+    <div class="scrub">
+      <div class="yearbig" id="yearbig">2023</div>
+      <input id="scrub" type="range" min="1858" max="2030" value="2023" step="1" aria-label="Year">
+      <div class="moves">
+        <button type="button" id="prev">Earlier</button>
+        <button type="button" id="next">Later</button>
+      </div>
+    </div>
+    <div class="cards" id="cards"></div>
+    <p class="hint note">Slide the graph, drag the bar, or use Earlier and Later. Dots are the book’s dates. The card is the year you are on.</p>
+    <p class="note">As Appendix A states it. The full wording is in the book. This page adds no new claim.</p>
+  </main>
+  <footer class="foot">Appendix A · The Record · www.rugbyruinedbydesign.com.au/record/timeline</footer>
+</div>
+<script>
+const START = 1858, END = 2030, INNER = 4200;
+const LANES = [
+  {id:"split", name:"The split", color:"#F2A900"},
+  {id:"pay", name:"The paywall", color:"#00843D"},
+  {id:"law", name:"The law", color:"#8FA7B4"},
+  {id:"rivals", name:"The rivals", color:"#E07A3D"},
+  {id:"inside", name:"Inside the code", color:"#ECE7DA"}
+];
+const MARKS = [
+  {y:1864, t:"First club"},
+  {y:1908, t:"The split"},
+  {y:1995, t:"Sold"},
+  {y:2003, t:"Windfall"},
+  {y:2023, t:"Fiji"},
+  {y:2027, t:"World Cup"}
+];
+const EVENTS = [
+  {y:1864, lane:"split", when:"1864", t:"First rugby club", d:"Sydney University Football Club is formed. The first rugby club in Australia.", ch:"Chapter 1"},
+  {y:1874, lane:"split", when:"1874", t:"A governing body", d:"The Southern Rugby Football Union is founded in New South Wales.", ch:"Chapter 1"},
+  {y:1882, lane:"split", when:"1882", t:"NSW v Queensland", d:"The first intercolonial match.", ch:"Chapter 1"},
+  {y:1892, lane:"split", when:"1892", t:"The GPS competitions", d:"Great Public Schools Rugby begins in New South Wales. This is still how the code largely reproduces itself.", ch:"Chapter 9"},
+  {y:1907.55, lane:"split", when:"July 1907", t:"Burdon’s shoulder", d:"A working player is injured and paid nothing for the work he misses. The injury becomes the symbol of the split.", ch:"Chapter 1"},
+  {y:1907.6, lane:"split", when:"8 August 1907", t:"League is founded", d:"The New South Wales Rugby Football League is founded at Bateman’s Hotel, Sydney.", ch:"Chapter 1"},
+  {y:1907.9, lane:"split", when:"Late 1907", t:"Messenger, for £50", d:"Union’s greatest drawcard switches codes. His Union records are struck for a hundred years.", ch:"Chapter 1"},
+  {y:1908, lane:"split", when:"1908", t:"League begins", d:"Rugby league starts in Australia. Union has had a forty-four-year start.", ch:"Chapter 1"},
+  {y:1909, lane:"split", when:"1909", t:"A generation crosses", d:"The returning 1908 Wallabies are signed, almost as a body, to play league. The first lead is thrown away.", ch:"Chapter 1"},
+  {y:1995.48, lane:"pay", when:"23 June 1995", t:"550 million reasons", d:"The day before the World Cup final, Louis Luyt announces the SANZAR–News Corporation deal, about US$555 million over ten years.", ch:"Chapter 2"},
+  {y:1995.62, lane:"pay", when:"August 1995", t:"Packer’s raid fails", d:"The World Rugby Corporation had the players. The Springboks re-sign with their union. The All Blacks follow. Packer stops the funding.", ch:"Chapter 2"},
+  {y:1995.65, lane:"pay", when:"26 August 1995", t:"Amateurism ends", d:"The game is declared open in a Paris hotel. No real transition, and no plan for who will run it.", ch:"Chapter 2"},
+  {y:1995.75, lane:"pay", when:"September 1995", t:"The contract is signed", d:"Competitions, Tests and the broadcast pipeline sit inside a News Corporation deal. In Australia that means Foxtel.", ch:"Chapter 2"},
+  {y:1996, lane:"pay", when:"1996", t:"Super 12, on Foxtel", d:"The weekly competition goes behind the lock. It stays there, without a break, until 2020.", ch:"Chapter 4"},
+  {y:2006, lane:"pay", when:"2006", t:"Super 14", d:"The 2006–2010 SANZAR renewal is about US$323 million over five years. Australia’s split of that pool is reported at about 29 per cent.", ch:"Chapter 2"},
+  {y:2011, lane:"pay", when:"2011", t:"The pool grows again", d:"The next SANZAR cycle is reported at about US$437 million over five years. The weekly game is still on Foxtel.", ch:"Chapter 6"},
+  {y:2015, lane:"pay", when:"2015", t:"One bidder left", d:"Foxtel is the only bidder for Super Rugby. The audience has been kept small for so long that only one buyer wants it.", ch:"Chapter 4"},
+  {y:2016, lane:"pay", when:"2016–2020", t:"A$57 million a year", d:"Rugby Australia’s share is about A$285 million. Ten gets a thin ration of Tests and one Sunday replay. Super Rugby stays exclusive to Foxtel.", ch:"Chapter 4"},
+  {y:2019.85, lane:"pay", when:"November 2019", t:"The offer is refused", d:"A Foxtel renewal of the order of A$180 million over five years is turned down. The bidding war does not come.", ch:"Chapter 7"},
+  {y:2020.3, lane:"pay", when:"2020", t:"Fox walks away", d:"The pandemic collapses the rights market. After twenty-five years, Fox Sports leaves. The code is close to insolvent.", ch:"Chapter 7"},
+  {y:2021, lane:"pay", when:"2021", t:"Nine and Stan", d:"About A$100 million over three years. Most of it stays on the subscription. The deal is later extended toward 2030.", ch:"Chapter 7"},
+  {y:2014.5, lane:"pay", when:"About 2014", t:"Club Rugby leaves the ABC", d:"The Shute Shield, free on the national broadcaster for decades, is dropped. In 2015 it moves to Seven’s digital channels. From 2021 the season is on Stan.", ch:"Chapter 4"},
+  {y:1992, lane:"law", when:"1992", t:"The Act", d:"The Broadcasting Services Act creates the anti-siphoning power.", ch:"Chapter 5"},
+  {y:1994, lane:"law", when:"1994", t:"The list picks sides", d:"AFL and NRL premiership matches, including finals, are protected for free television. Super Rugby is not on the list. It never will be.", ch:"Chapter 5"},
+  {y:2010, lane:"law", when:"2010", t:"The list gets thinner", d:"The instrument still in force. Tests in South Africa or Europe come off at a revision. On one account, so do World Cup quarter-finals and semi-finals.", ch:"Chapter 5"},
+  {y:2025.6, lane:"law", when:"2025", t:"Twickenham, not free", d:"A Wallabies Test against England is not on Australian free-to-air television at all.", ch:"Chapter 5"},
+  {y:2011.2, lane:"rivals", when:"2011", t:"The northern strategy", d:"The Gold Coast Suns enter the AFL. By 2020 the AFL’s spending on that club alone is reported at more than A$250 million.", ch:"Chapter 10"},
+  {y:2012, lane:"rivals", when:"2012", t:"The Giants", d:"Greater Western Sydney debuts in a Rugby heartland. The state spends about A$45 million upgrading a ground for them. News Corporation exits the NRL.", ch:"Chapter 10"},
+  {y:2019.4, lane:"rivals", when:"2019", t:"The junior dollar", d:"Community Rugby is about A$4.3 million. AFL game development is about A$58.8 million. NRL game development is about A$43.3 million.", ch:"Chapter 11"},
+  {y:2026.63, lane:"rivals", when:"19 August 2026", t:"The betting law", d:"Parliament fences gambling ads during live sport from 1 January 2027. The twenty-year head start the other codes banked has already been spent.", ch:"Chapter 14"},
+  {y:1991, lane:"inside", when:"1991", t:"World Cup", d:"Australia wins the Rugby World Cup. The first of two.", ch:"Prologue"},
+  {y:1999, lane:"inside", when:"1999", t:"World Cup again", d:"The first nation to win it twice.", ch:"Prologue"},
+  {y:2000.54, lane:"inside", when:"15 July 2000", t:"109,874", d:"Bledisloe Cup at Stadium Australia. A world-record crowd that still stands.", ch:"Chapter 17"},
+  {y:2001, lane:"inside", when:"2001", t:"13.76 per cent", d:"Community Rugby’s share of spending. Sailor is signed from league at about A$700,000 a year, against about A$310,000 at the Broncos.", ch:"Chapters 8 and 11"},
+  {y:2003.89, lane:"inside", when:"22 November 2003", t:"The high-water mark", d:"A home final draws about four million viewers. The tournament result is about A$44.5 million. On O’Neill’s account the code has crept past rugby league.", ch:"Chapter 6"},
+  {y:2007, lane:"inside", when:"2007", t:"The surplus is gone", d:"The Australian Rugby Championship lasts one season and is written off at about A$4.7 million. Within five years a later chapter puts the windfall down from about A$35 million to about A$8 million.", ch:"Chapters 6 and 19"},
+  {y:2015.2, lane:"inside", when:"2015", t:"2.65 per cent", d:"Community Rugby’s share of spending hits a record low, in the years the code is not poor. Another World Cup final.", ch:"Chapter 11"},
+  {y:2017.6, lane:"inside", when:"2017", t:"A state is cut", d:"The Western Force is removed. A reported A$50 million rescue is rejected. About 8,000 people fill the street in Perth. The court finds the governing body was entitled to cut a club it owned.", ch:"Chapter 15"},
+  {y:2019.95, lane:"inside", when:"December 2019", t:"Folau, and a deficit", d:"The settlement is widely reported at about A$4 million. The year ends about A$9.4 million in the red.", ch:"Chapter 15"},
+  {y:2020.31, lane:"inside", when:"23 April 2020", t:"The chief executive goes", d:"Eleven former captains say the game has lost its way. Four others will not sign. Castle resigns the same month.", ch:"Chapter 15"},
+  {y:2023.71, lane:"inside", when:"17 September 2023", t:"Fiji 22, Australia 15", d:"Fiji’s first win over Australia since 1954. A pool-stage exit, the first. The men’s team falls to tenth, the first time outside the top nine.", ch:"Prologue"},
+  {y:2023.88, lane:"inside", when:"19 November 2023", t:"The chairman is voted out", d:"Daniel Herbert replaces Hamish McLennan. Phil Waugh is appointed chief executive during the year. Jones has already resigned, two wins from seven losses, and gone to Japan.", ch:"Chapter 15"},
+  {y:2024.08, lane:"inside", when:"29 January 2024", t:"The Rebels collapse", d:"Almost A$23 million of debt. About A$17,300 in the bank. The Tax Office claims more than A$11 million. The club does not survive the season.", ch:"Chapter 7"},
+  {y:2024.5, lane:"inside", when:"2024", t:"A record deficit", d:"About A$36.8 million. The private loan of about A$80 million is still on the books. In December the code publishes From Green to Gold.", ch:"Chapter 19"},
+  {y:2025.5, lane:"inside", when:"2025", t:"The Lions", d:"A record surplus of about A$70.6 million. The loan is repaid. The year finishes debt-free. 90,307 at the MCG. The asset was still there.", ch:"Chapter 19"},
+  {y:2027, lane:"inside", when:"2027", t:"The test", d:"The men’s World Cup, at home, twenty-four teams. The same kind of fortune as 2003, with the record of 2003 attached.", ch:"Chapter 19"},
+  {y:2029, lane:"inside", when:"2029", t:"The women’s World Cup", d:"Australia hosts again. Whether either windfall is ring-fenced for junior Rugby is the question the book leaves.", ch:"Chapter 19"}
+];
+
+const vp = document.getElementById("vp");
+const track = document.getElementById("track");
+const scrub = document.getElementById("scrub");
+const yearbig = document.getElementById("yearbig");
+const cards = document.getElementById("cards");
+let year = 2023;
+let lock = false;
+let lockTimer = 0;
+
+document.getElementById("legend").innerHTML = LANES.map(l =>
+  `<span><i class="sw" style="background:${l.color}"></i>${l.name}</span>`
+).join("");
+document.getElementById("names").innerHTML =
+  `<div>Year</div>` + LANES.map(l => `<div>${l.name}</div>`).join("");
+
+function pad(){ return vp.clientWidth / 2; }
+function layout(){
+  const p = pad();
+  track.style.width = (p * 2 + INNER) + "px";
+  let html = `<div class="axis">`;
+  for (let y = 1860; y <= 2030; y += 10){
+    const mark = MARKS.find(m => m.y === y);
+    html += `<div class="tick${mark ? " mark" : ""}" style="left:${p + xpx(y)}px">${mark ? mark.t + " " : ""}${y}</div>`;
+  }
+  MARKS.forEach(m => {
+    if (m.y % 10 !== 0){
+      html += `<div class="tick mark" style="left:${p + xpx(m.y)}px">${m.t}</div>`;
+    }
+  });
+  html += `</div>`;
+  LANES.forEach((lane, i) => {
+    html += `<div class="lane" style="top:${44 + i * 72}px">`;
+    EVENTS.filter(e => e.lane === lane.id).forEach(e => {
+      html += `<button type="button" class="dot" data-y="${e.y}" title="${e.t}" aria-label="${e.when}. ${e.t}" style="left:${p + xpx(e.y)}px;background:${lane.color}"></button>`;
+    });
+    html += `</div>`;
+  });
+  track.innerHTML = html;
+  track.querySelectorAll(".dot").forEach(btn => {
+    btn.addEventListener("click", () => go(parseFloat(btn.dataset.y), true));
+  });
+}
+function xpx(y){ return ((y - START) / (END - START)) * INNER; }
+function scrollFor(y){ return xpx(y); }
+function yearFromScroll(){
+  const max = vp.scrollWidth - vp.clientWidth;
+  const sl = Math.min(Math.max(vp.scrollLeft, 0), max);
+  return START + (sl / INNER) * (END - START);
+}
+function paint(){
+  yearbig.textContent = String(Math.round(year));
+  scrub.value = String(Math.round(year));
+  const near = EVENTS.filter(e => Math.abs(e.y - year) <= 1.15)
+    .sort((a,b) => Math.abs(a.y - year) - Math.abs(b.y - year));
+  const show = near.length ? near.slice(0, 4) : [EVENTS.slice().sort((a,b) => Math.abs(a.y-year) - Math.abs(b.y-year))[0]];
+  const active = new Set(show.map(e => e.y + e.t));
+  track.querySelectorAll(".dot").forEach(btn => {
+    const ev = EVENTS.find(e => String(e.y) === btn.dataset.y);
+    btn.classList.toggle("on", ev && active.has(ev.y + ev.t) && Math.abs(ev.y - year) <= 1.15);
+  });
+  cards.innerHTML = show.map(e => {
+    const lane = LANES.find(l => l.id === e.lane);
+    return `<article class="ev"><div class="when" style="color:${lane.color}">${e.when}<br>${lane.name}</div><div><b>${e.t}</b><p>${e.d}</p><p class="note">${e.ch}</p></div></article>`;
+  }).join("");
+}
+function go(y){
+  year = Math.min(END, Math.max(START, y));
+  lock = true;
+  vp.scrollLeft = scrollFor(year);
+  paint();
+  clearTimeout(lockTimer);
+  lockTimer = setTimeout(() => { lock = false; }, 120);
+}
+vp.addEventListener("scroll", () => {
+  if (lock) return;
+  year = yearFromScroll();
+  paint();
+});
+scrub.addEventListener("input", () => go(parseFloat(scrub.value)));
+document.getElementById("prev").addEventListener("click", () => step(-1));
+document.getElementById("next").addEventListener("click", () => step(1));
+function step(dir){
+  const sorted = EVENTS.map(e => e.y).sort((a,b) => a-b);
+  const hit = dir > 0 ? sorted.find(y => y > year + 0.05) : [...sorted].reverse().find(y => y < year - 0.05);
+  if (hit != null) go(hit);
+}
+vp.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight"){ step(1); e.preventDefault(); }
+  if (e.key === "ArrowLeft"){ step(-1); e.preventDefault(); }
+});
+let drag = null;
+vp.addEventListener("pointerdown", (e) => {
+  if (e.pointerType !== "mouse" || e.target.closest(".dot")) return;
+  drag = {x:e.clientX, sl:vp.scrollLeft};
+  vp.classList.add("dragging");
+  vp.setPointerCapture(e.pointerId);
+});
+vp.addEventListener("pointermove", (e) => {
+  if (!drag) return;
+  vp.scrollLeft = drag.sl - (e.clientX - drag.x);
+});
+function endDrag(){ drag = null; vp.classList.remove("dragging"); }
+vp.addEventListener("pointerup", endDrag);
+vp.addEventListener("pointercancel", endDrag);
+window.addEventListener("resize", () => { layout(); go(year); });
+try {
+  layout();
+  go(2023);
+} catch (err) {
+  cards.textContent = err && err.stack ? err.stack : String(err);
+}
+</script>
+</body>
+</html>
