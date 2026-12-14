@@ -32,9 +32,9 @@ a{color:inherit}
   font-family:ui-monospace, Menlo, Consolas, monospace;
   font-size:12px; letter-spacing:.12em; text-transform:uppercase;
 }
-.directory a{color:#00843D; text-decoration:none}
+.directory a{color:#fff; text-decoration:none}
 .directory a:hover,.directory a[aria-current="page"]{color:#F2A900}
-.directory .lab{color:#7F97A4}
+.directory .lab{color:#F2A900}
 img{max-width:100%; display:block}
 .sheet{max-width:1120px; margin:0 auto; padding:0 28px}
 .top{
