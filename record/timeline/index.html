@@ -50,9 +50,11 @@
     <div class="legend" id="legend"></div>
     <div class="graph">
       <div class="lanenames" id="names"></div>
-      <div class="viewport" id="vp" tabindex="0" aria-label="Sliding timeline. Scroll sideways, or use the year bar.">
+      <div class="plot">
         <div class="playhead" aria-hidden="true"></div>
-        <div class="track" id="track"></div>
+        <div class="viewport" id="vp" tabindex="0" aria-label="Sliding timeline. Scroll sideways, or use the year bar.">
+          <div class="track" id="track"></div>
+        </div>
       </div>
     </div>
     <div class="scrub">
@@ -151,25 +153,26 @@ document.getElementById("legend").innerHTML = LANES.map(l =>
 document.getElementById("names").innerHTML =
   `<div>Year</div>` + LANES.map(l => `<div>${l.name}</div>`).join("");
 
-function pad(){ return vp.clientWidth / 2; }
+const EDGE = 10;
 function layout(){
-  const p = pad();
-  track.style.width = (p * 2 + INNER) + "px";
+  const edge = EDGE;
+  const right = Math.max(vp.clientWidth - edge, 0);
+  track.style.width = (edge + INNER + right) + "px";
   let html = `<div class="axis">`;
   for (let y = Math.ceil(START / 10) * 10; y <= END; y += 10){
     const mark = MARKS.find(m => m.y === y);
-    html += `<div class="tick${mark ? " mark" : ""}" style="left:${p + xpx(y)}px">${mark ? mark.t + " " : ""}${y}</div>`;
+    html += `<div class="tick${mark ? " mark" : ""}" style="left:${edge + xpx(y)}px">${mark ? mark.t + " " : ""}${y}</div>`;
   }
   MARKS.forEach(m => {
     if (m.y % 10 !== 0){
-      html += `<div class="tick mark" style="left:${p + xpx(m.y)}px">${m.t}</div>`;
+      html += `<div class="tick mark" style="left:${edge + xpx(m.y)}px">${m.t}</div>`;
     }
   });
   html += `</div>`;
   LANES.forEach((lane, i) => {
     html += `<div class="lane" style="top:${44 + i * 72}px">`;
     EVENTS.filter(e => e.lane === lane.id).forEach(e => {
-      html += `<button type="button" class="dot" data-y="${e.y}" title="${e.t}" aria-label="${e.when}. ${e.t}" style="left:${p + xpx(e.y)}px;background:${lane.color}"></button>`;
+      html += `<button type="button" class="dot" data-y="${e.y}" title="${e.t}" aria-label="${e.when}. ${e.t}" style="left:${edge + xpx(e.y)}px;background:${lane.color}"></button>`;
     });
     html += `</div>`;
   });
@@ -181,8 +184,7 @@ function layout(){
 function xpx(y){ return ((y - START) / (END - START)) * INNER; }
 function scrollFor(y){ return xpx(y); }
 function yearFromScroll(){
-  const max = vp.scrollWidth - vp.clientWidth;
-  const sl = Math.min(Math.max(vp.scrollLeft, 0), max);
+  const sl = Math.min(Math.max(vp.scrollLeft, 0), INNER);
   return START + (sl / INNER) * (END - START);
 }
 function paint(){

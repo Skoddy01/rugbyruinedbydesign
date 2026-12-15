@@ -134,11 +134,12 @@ p{margin:0 0 14px}
   border-bottom:1px solid var(--line); color:var(--dim);
 }
 .lanenames div:first-child{height:44px; color:var(--muted)}
+.plot{position:relative; min-width:0}
 .viewport{position:relative; overflow-x:auto; overflow-y:hidden; cursor:grab; scroll-behavior:auto}
 .viewport.dragging{cursor:grabbing; scroll-behavior:auto}
 .viewport:focus{outline:2px solid var(--gold); outline-offset:-2px}
 .playhead{
-  position:absolute; top:0; bottom:0; left:50%; width:2px;
+  position:absolute; top:0; bottom:0; left:10px; width:2px;
   background:var(--gold); z-index:3; pointer-events:none;
 }
 .playhead::after{
