@@ -32,7 +32,11 @@ a{color:inherit}
   font-family:ui-monospace, Menlo, Consolas, monospace;
   font-size:12px; letter-spacing:.12em; text-transform:uppercase;
 }
-.directory a{color:#fff; text-decoration:none}
+.directory a{display:inline-flex; align-items:center; color:#fff; text-decoration:none}
+.directory a:not(:last-child)::after{
+  content:""; width:4px; height:4px; margin-left:16px; flex:none;
+  border-radius:50%; background:#fff; letter-spacing:0;
+}
 .directory a:hover,.directory a[aria-current="page"]{color:#F2A900}
 .directory .lab{color:#F2A900}
 img{max-width:100%; display:block}
