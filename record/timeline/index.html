@@ -34,7 +34,7 @@
     <a href="../index.html">The Record</a>
   </div>
   <main class="page">
-    <p class="fig">Appendix · 1858–2030</p>
+    <p class="fig">Appendix · 1864–2030</p>
     <h1 class="lead">Five clocks. One slider.</h1>
     <p class="deck">Each row is a timeline from the book. Slide sideways. The gold line is the year you are on. They were wound in different decades. They strike together at Fiji, in 2023.</p>
     <nav class="navcards" aria-label="Appendices">
@@ -57,7 +57,7 @@
     </div>
     <div class="scrub">
       <div class="yearbig" id="yearbig">2023</div>
-      <input id="scrub" type="range" min="1858" max="2030" value="2023" step="1" aria-label="Year">
+      <input id="scrub" type="range" min="1864" max="2030" value="2023" step="1" aria-label="Year">
       <div class="moves">
         <button type="button" id="prev">Earlier</button>
         <button type="button" id="next">Later</button>
@@ -70,7 +70,7 @@
   <footer class="foot">Appendix · The Record · www.rugbyruinedbydesign.com.au/record/timeline</footer>
 </div>
 <script>
-const START = 1858, END = 2030, INNER = 4200;
+const START = 1864, END = 2030, INNER = 4200;
 const LANES = [
   {id:"split", name:"The split", color:"#F2A900"},
   {id:"pay", name:"The paywall", color:"#00843D"},
@@ -156,7 +156,7 @@ function layout(){
   const p = pad();
   track.style.width = (p * 2 + INNER) + "px";
   let html = `<div class="axis">`;
-  for (let y = 1860; y <= 2030; y += 10){
+  for (let y = Math.ceil(START / 10) * 10; y <= END; y += 10){
     const mark = MARKS.find(m => m.y === y);
     html += `<div class="tick${mark ? " mark" : ""}" style="left:${p + xpx(y)}px">${mark ? mark.t + " " : ""}${y}</div>`;
   }
