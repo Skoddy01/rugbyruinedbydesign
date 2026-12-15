@@ -163,7 +163,25 @@ p{margin:0 0 14px}
 .dot:focus{outline:2px solid #fff; outline-offset:2px}
 .dot.on{transform:scale(1.35); box-shadow:0 0 0 3px #09131c, 0 0 0 5px var(--gold)}
 .scrub{display:flex; align-items:center; gap:14px; margin-top:14px}
-.scrub input[type=range]{flex:1; accent-color:var(--gold)}
+.scrub input[type=range]{
+  flex:1; -webkit-appearance:none; appearance:none;
+  height:18px; background:transparent; cursor:pointer;
+}
+.scrub input[type=range]:focus{outline:none}
+.scrub input[type=range]::-webkit-slider-runnable-track{
+  height:6px; background:var(--green); border-radius:99px;
+}
+.scrub input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none;
+  width:16px; height:16px; margin-top:-5px;
+  border:0; border-radius:50%; background:var(--gold);
+}
+.scrub input[type=range]::-moz-range-track{
+  height:6px; background:var(--green); border:0; border-radius:99px;
+}
+.scrub input[type=range]::-moz-range-thumb{
+  width:16px; height:16px; border:0; border-radius:50%; background:var(--gold);
+}
 .yearbig{
   font-family:ui-monospace, Menlo, Consolas, monospace;
   font-size:28px; letter-spacing:.06em; color:var(--gold); min-width:5ch;
