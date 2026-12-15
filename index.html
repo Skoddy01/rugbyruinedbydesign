@@ -100,6 +100,7 @@ h1{
 .opener .deck{max-width:none}
 .opener .deck span{display:block}
 .actions{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:26px}
+.actions.one{grid-template-columns:calc((100% - 357px - 36px - 10px) / 2); max-width:none}
 .actions a{
   text-decoration:none; font-weight:900; letter-spacing:.04em; text-transform:uppercase;
   font-size:14px; padding:14px 16px; border:2px solid #00843D; text-align:center;
@@ -208,7 +209,7 @@ footer{border-top:1px solid var(--line-hard); padding:28px 0 40px}
   .block{display:block}
   .block span{display:block; margin-bottom:6px}
   .notify form{flex-direction:column; align-items:stretch}
-  .actions{grid-template-columns:1fr}
+  .actions,.actions.one{grid-template-columns:1fr}
   .deck,.taken{max-width:100%}
   .plate-fig{margin:0}
   .plate-fig img{margin:18px 0 0; max-width:100%}
@@ -404,7 +405,7 @@ footer{border-top:1px solid var(--line-hard); padding:28px 0 40px}
     <p class="fig">Fig. 08 &nbsp; The Record</p>
     <h2 class="lead">The appendices, as pictures.</h2>
     <p class="deck" style="margin-top:18px">Seven charts, one for each appendix. The timeline slides. The others are the money, the television deals, the anti-siphoning list, the world game, the public stadiums, and what was actually proved.</p>
-    <div class="actions" style="max-width:280px">
+    <div class="actions one">
       <a href="record/">Open The Record</a>
     </div>
   </div>
