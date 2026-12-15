@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Timeline — The Record — Rugby, Ruined By Design</title>
-<link rel="stylesheet" href="../record.css">
+<link rel="stylesheet" href="../record.css?v=95f3654">
 </head>
 <body>
 <nav class="directory" aria-label="Directory">
@@ -156,6 +156,7 @@ document.getElementById("names").innerHTML =
 const EDGE = 10;
 function layout(){
   const edge = EDGE;
+  document.querySelector(".playhead").style.left = edge + "px";
   const right = Math.max(vp.clientWidth - edge, 0);
   track.style.width = (edge + INNER + right) + "px";
   let html = `<div class="axis">`;
