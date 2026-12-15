@@ -5,7 +5,7 @@
   var drop = nav.querySelector(".drop");
   var btn = drop ? drop.querySelector("button") : null;
   var KEY = "rbd-dir";
-  var sections = { "#order": 1, "#argument": 1, "#chapters": 1, "#amendments": 1, "#statistics": 1 };
+  var sections = { "#order": 1, "#argument": 1, "#chapters": 1, "#amendments": 1 };
 
   function clean(path) {
     path = path.replace(/index\.html$/, "");
