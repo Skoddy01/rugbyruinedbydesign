@@ -54,6 +54,7 @@ img{max-width:100%; display:block}
 }
 h1,h2,h3{font-weight:900; letter-spacing:-.03em; margin:0; text-wrap:balance}
 h1{font-size:clamp(40px, 6vw, 72px); line-height:.9; color:#fff}
+h1.lead{font-size:clamp(28px, 4.2vw, 50.4px)}
 h2{font-size:clamp(26px, 3vw, 36px); line-height:1.05; color:var(--green)}
 p{margin:0 0 14px}
 .deck{max-width:46ch; color:var(--dim); font-size:18px}
