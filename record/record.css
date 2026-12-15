@@ -139,7 +139,7 @@ p{margin:0 0 14px}
 .viewport.dragging{cursor:grabbing; scroll-behavior:auto}
 .viewport:focus{outline:2px solid var(--gold); outline-offset:-2px}
 .playhead{
-  position:absolute; top:0; bottom:0; left:10px; width:2px;
+  position:absolute; top:0; bottom:0; left:calc(10px + 20mm); width:2px;
   background:var(--gold); z-index:3; pointer-events:none;
 }
 .playhead::after{

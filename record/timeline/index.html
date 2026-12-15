@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Timeline — The Record — Rugby, Ruined By Design</title>
-<link rel="stylesheet" href="../record.css?v=95f3654">
+<link rel="stylesheet" href="../record.css?v=20mm">
 </head>
 <body>
 <nav class="directory" aria-label="Directory">
@@ -153,7 +153,7 @@ document.getElementById("legend").innerHTML = LANES.map(l =>
 document.getElementById("names").innerHTML =
   `<div>Year</div>` + LANES.map(l => `<div>${l.name}</div>`).join("");
 
-const EDGE = 10;
+const EDGE = 10 + 20 * 96 / 25.4;
 function layout(){
   const edge = EDGE;
   document.querySelector(".playhead").style.left = edge + "px";
